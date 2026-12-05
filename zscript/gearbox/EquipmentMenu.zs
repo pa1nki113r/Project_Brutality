@@ -87,13 +87,14 @@ Class gb_equipmentmenu
 	{
 		let player = players[consoleplayer].mo;
 		helditems.clear();
+		int index = 0;
 		for(int i = 0; i < tags.size(); i++)
 		{
 			if(player.FindInventory(token[i]))
 			{
 				viewModel.tags        .push(tags[i]);
-				viewModel.slots       .push(i + 1);
-				viewModel.indices     .push(i);
+				viewModel.slots       .push(index + 1);
+				viewModel.indices     .push(index);
 				viewModel.icons       .push(texman.checkfortexture(img[i]));
 				viewModel.iconScaleXs .push(scalex[i]);
 				viewModel.iconScaleYs .push(scaley[i]);
@@ -102,6 +103,7 @@ Class gb_equipmentmenu
 				viewModel.quantity2   .push(-1);		//
 				viewModel.maxQuantity2.push(-1);		//
 				helditems.push(i);
+				index++;
 			}
 		}
 		
