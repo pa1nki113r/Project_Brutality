@@ -109,6 +109,7 @@ class PB_SSG : PB_WeaponBase
                 PB_FireBullets("PB_10GAPellet", 10, 7, 0, 0, 6);
                 PB_GunSmoke(smokeOfs, 0, 0); PB_MuzzleFlashEffects(smokeOfs, 0, 0);
                 A_StartSound("weapons/shh2", CHAN_Weapon, CHANF_DEFAULT, 1.0);
+                A_AlertMonsters();
                 PB_DynamicTail("shotgun", "shotgun");
                 PB_TakeAmmo(invoker.ammo2.getClassName(), AMMO_TAKE_HALF, 0);
                 setSpentR(AMMO_TAKE_HALF);
