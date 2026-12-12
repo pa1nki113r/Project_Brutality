@@ -82,6 +82,8 @@ class PB_Monster : Actor abstract
 	
 	//The main custom A_Chase function
 	
+	int ActiveSoundTimer;
+	
 	int retargetSkips;
 
 	double tailPitch;
@@ -129,7 +131,20 @@ class PB_Monster : Actor abstract
         A_StartSound("weapons/atmo/far/int/"..tmpTailSound, 21, pitch: sndPitch);
         A_StartSound("weapons/atmo/med/int/"..tmpTailSound, 22, pitch: sndPitch);
 	}
-
+	
+	virtual void PB_DoActiveSoundRoll()
+	{
+		ActiveSoundTimer++;
+		if(ActiveSoundTimer >= 35)
+		{
+			if(random(1,20) <= 3)
+			{
+				A_ActiveSound();
+			}
+			ActiveSoundTimer = 0;
+		}
+	}
+	
 	// seeAllAround - Set whether a monster can look all around. Might be needed in some cases.
 	void A_SmartChase(statelabel s1 = "_a_chase_default", statelabel s2 = "_a_chase_default", int flags = 0, bool seeAllaround = false)
 	{
@@ -163,7 +178,7 @@ class PB_Monster : Actor abstract
 				tics = 2;
 			}
 			//A_Wander();
-			A_Chase(s2, s1, flags);
+			A_Chase(s2, s1, flags|CHF_NOPLAYACTIVE);
 			//console.Printf("Wandered...");
 			if (retargetSkips <= 0) 
 			{
@@ -282,7 +297,8 @@ class PB_Monster : Actor abstract
 					// Flip a Coin to see if we attack. If we do, exit here.
 					if (random(1,2) == 2)
 					{
-						A_Chase(s2, s1, flags);
+						A_Chase(s2, s1, flags|CHF_NOPLAYACTIVE);
+						PB_DoActiveSoundRoll();
 						//console.Printf("Coin Flip Won: Attacking");
 						return;
 					}
@@ -302,7 +318,7 @@ class PB_Monster : Actor abstract
 				A_FaceTarget(30);
 				A_Recoil(-3);
 				ThrustThingZ(0, 5, 0, 1);
-				A_Chase(s2, s1, flags);
+				A_Chase(s2, s1, flags|CHF_NOPLAYACTIVE);
 				//console.Printf("Waterlevel Check and Motion");
 				return;
 			}
@@ -341,7 +357,8 @@ class PB_Monster : Actor abstract
 					}
 				}
 				// Otherwise, Attack.
-				A_Chase(s2, s1, flags);
+				A_Chase(s2, s1, flags|CHF_NOPLAYACTIVE);
+				PB_DoActiveSoundRoll();
 				//console.Printf("Long Range Attack");
 				return;
 			}
@@ -350,7 +367,8 @@ class PB_Monster : Actor abstract
 			{
 				if(self.chaseSpeed) self.Speed = self.chaseSpeed;
 				//self.FastSpeed = self.chaseSpeed * 2;
-				A_Chase(s2, s1, flags);
+				A_Chase(s2, s1, flags|CHF_NOPLAYACTIVE);
+				PB_DoActiveSoundRoll();
 				//if (Target) console.Printf("Last saw %s %d tics ago", Target.GetClassName(), abs(Level.MapTime - EnemyLastSighted));
 				
 				int chanceR = (random(1,10));
