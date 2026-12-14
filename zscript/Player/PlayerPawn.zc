@@ -1329,17 +1329,25 @@ class PlayerPawnBase : PlayerPawn
 		//Credit Cherno
 		//Console.Printf("Num: %f", LedgeHeight);
 		
+		// handle the player having no weapon or having a non-PB weapon
+		if(!(player.ReadyWeapon is "PB_WeaponBase"))
+		{
+			let prevReadyWeapon = player.ReadyWeapon;
+			let prevPendingWeapon = player.PendingWeapon;
+			GiveInventory("LedgeGrabWeapon", 1);
+			let w = LedgeGrabWeapon(FindInventory("LedgeGrabWeapon"));
+			if(!w) { return; }
+			w.PrevWeapon = prevReadyWeapon;
+			player.ReadyWeapon = w;
+			// if player was mid-switch before we gave the ledge grab weapon, keep that
+			player.PendingWeapon = prevPendingWeapon;
+		}
+
 		velz = 8;
 		LedgeCheck = True;
 		SetInventory("PlayerDashed", 0);
 		dashtics = 0;
 		
-		if(!player.ReadyWeapon)
-		{
-			GiveInventory("LedgeGrabWeapon", 1);
-			let w = Weapon(FindInventory("LedgeGrabWeapon"));
-			if(w) player.ReadyWeapon = w;
-		}
 		if(vel.length() < 5)
 		{
 			GiveInventory("Grabbing_A_Ledge", 1);
@@ -1954,6 +1962,8 @@ class PlayerPawnBase : PlayerPawn
 
 Class LedgeGrabWeapon : PB_WeaponBase
 {
+	Weapon PrevWeapon;
+	
 	Default
 	{
 		Tag " ";
@@ -1965,7 +1975,17 @@ Class LedgeGrabWeapon : PB_WeaponBase
 		Deselect:
 		Ready:
 		Fire:
-			TNT1 A 0 SetInventory("LedgeGrabWeapon", 0);
+			TNT1 A 0
+			{
+				// only override PendingWeapon if no other weapon was queued before
+				// or during the animation
+				let prev = invoker.PrevWeapon;
+				if(player.PendingWeapon == WP_NOCHANGE && prev && prev.Owner == self)
+				{
+					player.PendingWeapon = prev;
+				}
+				SetInventory("LedgeGrabWeapon", 0);
+			}
 			Stop;
 	}
 }
