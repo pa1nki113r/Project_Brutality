@@ -91,7 +91,7 @@ extend class PB_WeaponBase
 				PB_UseLine(64);
 				flinetracedata t;
 				linetrace(angle,64,pitch,0,player.mo.height * 0.5 - player.mo.floorclip + player.mo.AttackZOffset*player.crouchFactor,data:t);
-				if(t.hitactor != null && !t.hitactor.bnoblood && !t.hitactor.bdormant)
+				if(t.hitactor != null && !t.hitactor.bnoblood && !t.hitactor.bnoblooddecals && !t.hitactor.bdormant)
 				{
 					if(t.hitactor.bloodcolor == 0)	//has no blood color defined, use default bloodcolor
 					{
@@ -455,4 +455,58 @@ Class GayImp3 : Doomimp
 class gayimp4 : doomimp
 {
 default{health 10000;bloodcolor "green";}
+}
+
+class KnifeSwing : FastProjectile
+{
+	Default
+	{
+		Radius 2;
+		Height 1;
+		DamageType "Cut";
+		Projectile ;
+		+FORCEXYBILLBOARD
+		+NOEXTREMEDEATH
+		+BLOODSPLATTER
+		+ForcePain
+		+NOGRAVITY
+		DamageFunction 50;
+		Speed 45;
+		ProjectileKickBack 100;
+		Obituary "%o was sliced-n-diced by %k";
+		SeeSound "none";
+		DeathSound "none";
+		Decal "SawDecalNew1";
+		-RIPPER
+	}
+	
+	override int SpecialMissileHit(Actor victim)
+	{
+		let def = super.SpecialMissileHit(victim);
+		if(victim == target || !victim.bSOLID) return def;
+		if(!victim.bSHOOTABLE || victim.bNOBLOOD || victim.bNOBLOODDECALS || victim.bDORMANT)
+		{
+			A_SpawnItemEx("SSawPuff3");
+		}
+		else
+		{
+			victim.GiveInventory("KnifeHasHit", 1);
+			A_PlaySound("Machete/Yum", 3);
+		}
+		return def;
+	}
+	
+	States
+	{
+	Spawn:
+		TNT1 A 1;
+		Stop;
+	Death:
+		TNT1 A 1 A_SpawnItemEx("SSawPuff3");
+		Stop;
+	XDeath:
+	Crash:
+		TNT1 A 1;
+		Stop;
+	}
 }
