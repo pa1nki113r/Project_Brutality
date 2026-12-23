@@ -461,7 +461,6 @@ class gb_EventHandler : EventHandler
 				gb_Sender.sendGiveItemEvent("GoWeaponSpecialAbility");	//AAAA i forgot this, and was wondering why this wasnt working
 				gb_Sender.sendGiveItemEvent(mspecialsmenu.ConfirmSelection());	break;
 			case gb_activity.Equipments:
-				gb_Sender.sendGiveItemEvent("ToggleEquipment");	
 				gb_Sender.sendSetEquipEvent(mEquipmenu.ConfirmSelection());	break;
 		}
 	}
