@@ -195,6 +195,7 @@ class PB_BFG9000 : PB_WeaponBase
 				A_StartSound("weapons/bh_secondary", CHAN_WEAPON);
                 // PB_FireBullets("BlackHole_GravityBomb",1,0,0,0,0);
 				A_FireProjectile("BlackHole_GravityBomb", spawnheight:-8);
+				A_AlertMonsters();
 				A_TakeInventory(invoker.ammo1.getClassName(), AMMO_TAKE_PURPLE_ALT, TIF_NOTAKEINFINITE);
 				A_GunFlash();
                 break;
