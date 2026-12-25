@@ -369,10 +369,10 @@ ACTOR PB_LMG : PB_Weapon
 					if (CountInv("LMGAmmo") <= 5 ) { A_SetWeaponSprite("LSM5");}
 					if (CountInv("LMGAmmo") <= 4 )  { A_SetWeaponSprite("LSM4");}
 					if (CountInv("LMGAmmo") <= 3 )  { A_SetWeaponSprite("LSM3");}
-					if (PressingFire() && PressingAltfire() && CountInv("LMGAmmo") > 3){
+					if (PressingFire() && PressingAltfire()){
 						return state("FireMissile");
 					}
-					if (PressingFire() && CountInv("LMGAmmo") > 3){
+					if (PressingFire()){
 							return state("FireMissile");
 					}
 						return A_DoPBWeaponAction(WRF_ALLOWRELOAD);
@@ -874,6 +874,8 @@ ACTOR PB_LMG : PB_Weapon
 			stop
 		Fire:
 			TNT1 A 0 PB_JumpIfNoAmmo("Reload",1,false)
+			TNT1 A 0 A_JumpIfInventory("Zoomed", 1, "Fire2")
+			TNT1 A 0 A_JumpIfInventory("LMGMicroMissiles",1,"FireMissile")
 			TNT1 A 0 {
 				if(CountInv("LMGMicroMissiles") >= 1) {
 					PB_HandleCrosshair(74);
@@ -883,8 +885,6 @@ ACTOR PB_LMG : PB_Weapon
 				}
 				A_ClearOverlays(-2,7);
 				A_Setinventory("CantWeaponSpecial",0);
-				A_JumpIfInventory("Zoomed", 1, "Fire2");
-				A_JumpIfInventory("LMGMicroMissiles",1,"FireMissile");
 				A_Overlay(-5,"FireRecoil");
 				PB_IncrementHeat;
 				A_StartSound("LFIRE", CHAN_Weapon, CHANF_DEFAULT, 1.0);

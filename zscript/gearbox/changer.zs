@@ -56,7 +56,13 @@ class gb_Changer play
   {
 	let plr = PlayerPawnBase(player.mo);
 	if(!plr) return;
+	if(plr.selectedEquipment == PB_Equipment(plr.FindInventory(item)))
+	{
+		plr.A_Print("$PB_ALREADYSELECTED");
+		return;
+	}
 	plr.selectedEquipment = PB_Equipment(plr.FindInventory(item));
+	plr.GiveInventory("ToggleEquipment", 1);
   }
   
   static

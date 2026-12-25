@@ -796,15 +796,27 @@ class equipmentCard
 {
 	//this function fills the respective arrays to correctly display the equipments in the wheel
  	//if any new equipment is added, create a new class inheriting from this class for the handler to catch it
-	virtual void InfoFiller(out array<string> tags,out array<string> tokens,out array<string> ammotypes,out array<string>img,out array<double>sx,out array<double>sy)
+	virtual void InfoFiller(out array<string> tags,out array<string> tokens,out array<string> ammotypes,out array<string>img,out array<double>sx,out array<double>sy,out array <int> slot)
 	{
 		return;
+	}
+	
+	//these two virtual functions are used for sorting
+	//getdestslot() must return the same value as the slot.push(#); 
+	virtual int getdestSlot()
+	{
+		return -1;
+	}
+	//getpriority() is the priority of the object, similar to the SlotPriority property of the weapons
+	virtual double getpriority()
+	{
+		return 1.0;
 	}
 }
 
 class FragGrenCard : equipmentCard
 {
-	override void InfoFiller(out array<string> tags,out array<string> tokens,out array<string> ammotypes,out array<string>img,out array<double>sx,out array<double>sy)
+	override void InfoFiller(out array<string> tags,out array<string> tokens,out array<string> ammotypes,out array<string>img,out array<double>sx,out array<double>sy,out array <int> slot)
 	{
 		tags.push("$PB_FRAGGRENADE_TAG");
 		tokens.push("PB_FragGrenadeToken");
@@ -812,12 +824,23 @@ class FragGrenCard : equipmentCard
 		img.push("graphics/pywheel/Equip_Frag.png");
 		sx.push(1.3);
 		sy.push(1.3);
+		slot.push(1);
+	}
+	
+	override int getdestSlot()
+	{
+		return 1;
+	}
+	
+	override double getpriority()
+	{
+		return 0.5;
 	}
 }
 
 class ShouldCanCard : equipmentCard
 {
-	override void InfoFiller(out array<string> tags,out array<string> tokens,out array<string> ammotypes,out array<string>img,out array<double>sx,out array<double>sy)
+	override void InfoFiller(out array<string> tags,out array<string> tokens,out array<string> ammotypes,out array<string>img,out array<double>sx,out array<double>sy,out array <int> slot)
 	{
 		tags.push("$PB_QUICKLAUNCHER_TAG");
 		tokens.push("PB_QuickLauncherToken");
@@ -825,12 +848,23 @@ class ShouldCanCard : equipmentCard
 		img.push("graphics/pywheel/Equip_RevGun.png");
 		sx.push(1.3);
 		sy.push(1.3);
+		slot.push(2);
+	}
+	
+	override int getdestSlot()
+	{
+		return 2;
+	}
+	
+	override double getpriority()
+	{
+		return 0.5;
 	}
 }
 
 class ProxMinCard : equipmentCard
 {
-	override void InfoFiller(out array<string> tags,out array<string> tokens,out array<string> ammotypes,out array<string>img,out array<double>sx,out array<double>sy)
+	override void InfoFiller(out array<string> tags,out array<string> tokens,out array<string> ammotypes,out array<string>img,out array<double>sx,out array<double>sy,out array <int> slot)
 	{
 		tags.push("$PB_PROXMINE_TAG");
 		tokens.push("PB_ProxMineToken");
@@ -838,12 +872,23 @@ class ProxMinCard : equipmentCard
 		img.push("graphics/pywheel/Equip_Mine.png");
 		sx.push(1.3);
 		sy.push(1.3);
+		slot.push(3);
+	}
+	
+	override int getdestSlot()
+	{
+		return 3;
+	}
+	
+	override double getpriority()
+	{
+		return 0.5;
 	}
 }
 
 Class StunGrenCard : equipmentCard
 {
-	override void InfoFiller(out array<string> tags,out array<string> tokens,out array<string> ammotypes,out array<string>img,out array<double>sx,out array<double>sy)
+	override void InfoFiller(out array<string> tags,out array<string> tokens,out array<string> ammotypes,out array<string>img,out array<double>sx,out array<double>sy,out array <int> slot)
 	{
 		tags.push("$PB_STUNGRENADE_TAG");
 		tokens.push("PB_StunGrenadeToken");
@@ -851,12 +896,23 @@ Class StunGrenCard : equipmentCard
 		img.push("graphics/pywheel/Equip_Stun.png");
 		sx.push(1.3);
 		sy.push(1.3);
+		slot.push(4);
+	}
+	
+	override int getdestSlot()
+	{
+		return 4;
+	}
+	
+	override double getpriority()
+	{
+		return 0.5;
 	}
 }
 
 Class LeechCard : equipmentCard
 {
-	override void InfoFiller(out array<string> tags,out array<string> tokens,out array<string> ammotypes,out array<string>img,out array<double>sx,out array<double>sy)
+	override void InfoFiller(out array<string> tags,out array<string> tokens,out array<string> ammotypes,out array<string>img,out array<double>sx,out array<double>sy,out array <int> slot)
 	{
 		tags.push("$PB_LEECH_TAG");
 		tokens.push("PB_LeechToken");
@@ -864,5 +920,16 @@ Class LeechCard : equipmentCard
 		img.push("graphics/pywheel/Equip_Leech.png");
 		sx.push(1.3);
 		sy.push(1.3);
+		slot.push(5);
+	}
+	
+	override int getdestSlot()
+	{
+		return 5;
+	}
+	
+	override double getpriority()
+	{
+		return 0.5;
 	}
 }
