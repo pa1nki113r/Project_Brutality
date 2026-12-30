@@ -425,12 +425,9 @@ Class PB_Shotgun : PB_WeaponBase
 			TNT1 A 0 PB_CheckReload(null,null,"Pump","Ready3","Ready3",9);
 			TNT1 A 0 A_WeaponOffset(0,32);
 			SH0G BCDEFGHIJ 1 A_SetRoll(roll-0.1,SPF_INTERPOLATE);
+			SSHR A 1 A_SetRoll(roll-0.1,SPF_INTERPOLATE);
 		ShellChecker:
 			TNT1 A 0 A_JumpIf(CountInv("PB_Shell") < 1 || countinv("PB_ShotgunMag") >= 9,"ReloadFinished");
-			SSHR A 1 {
-				A_DoPBWeaponAction(WRF_NOSECONDARY);
-				A_SetRoll(roll-0.1,SPF_INTERPOLATE);
-			}
 			TNT1 A 0 A_JumpIf(PB_GetChamberEmpty(), "ChamberInsertShell");
 			SSHR BC 1 PB_SetShellSprite("SSHR","SHTS","SHTD");
 			TNT1 A 0 {
@@ -442,12 +439,16 @@ Class PB_Shotgun : PB_WeaponBase
 			SSHR E 1 A_SetPitch(pitch-0.2,SPF_INTERPOLATE);
 			SSHR FG 1 {
 				A_SetPitch(pitch+0.1,SPF_INTERPOLATE);
-				A_DoPBWeaponAction(WRF_NOSECONDARY);
+				if(PressingFire() || JustPressed(BT_ATTACK)) return ResolveState("ReloadFinished");
+				else return A_DoPBWeaponAction(WRF_NOFIRE);
 			}
-			TNT1 A 0 A_DoPBWeaponAction(WRF_NOBOB);
+			SSHR A 1 {
+				A_SetRoll(roll-0.1,SPF_INTERPOLATE);
+				if(PressingFire() || JustPressed(BT_ATTACK)) return ResolveState("ReloadFinished");
+				else return A_DoPBWeaponAction(WRF_NOFIRE);
+			}
 			loop;
 		ChamberInsertShell:
-			SSHR A 1 A_DoPBWeaponAction(WRF_NOSECONDARY);
 			SSHR H 2 A_StartSound("weapons/sgmvpump",10,CHANF_OVERLAP);
 			SSHR I 3 A_StartSound("insertshell",10,CHANF_OVERLAP);
 			SSHR JKLMNOPP 1 PB_SetShellSprite("SSHR","SHTS","SHTD");
@@ -459,15 +460,16 @@ Class PB_Shotgun : PB_WeaponBase
 				PB_SetChamberEmpty(false);
 				PB_SetMagEmpty(false);
 			}
+			SSHR A 1 {
+				A_SetRoll(roll-0.1,SPF_INTERPOLATE);
+				if(PressingFire() || JustPressed(BT_ATTACK)) return ResolveState("ReloadFinished");
+				else return A_DoPBWeaponAction(WRF_NOFIRE);
+			}
 			Goto ShellChecker;
 		
 		ReloadFinished:
 			SSHR A 1;
-			SH0G JIHGFEDCBA 1
-			{
-				A_DoPBWeaponAction(WRF_NOBOB);
-				A_SetRoll(roll+0.1,SPF_INTERPOLATE);
-			}	
+			SH0G JIHGFEDCBA 1 A_SetRoll(roll+0.1,SPF_INTERPOLATE);
 			TNT1 A 0
 			{
 				A_SetRoll(0,SPF_INTERPOLATE);
