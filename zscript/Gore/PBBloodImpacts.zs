@@ -70,12 +70,9 @@ class PB_GunshotBlood : NashGoreBlood replaces BloodSplatter
 		let mo = Spawn(bloodActor, Vec3Offset(ofr.x, ofr.y, ofr.z), ALLOW_REPLACE);
 		PB_BloodCloud bc = PB_BloodCloud(mo);
         if(bc) {
-			color bcol = 0xFFFF0000;
-			let col = uint(self.translation);
-			if(col == 524294) bcol = 0xFF00FF00;
-			if(col == 524290) bcol = 0xFF0000FF;
-			if(col == 524289) bcol = 0xFF006400;
-			bc.bcbuffer = bcol;
+			color col = self.bloodcolor;
+			if(!col) col = 0xffff0000;
+			bc.bcbuffer = col;
 		}
 
         if(!mo) return null;
